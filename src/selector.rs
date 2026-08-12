@@ -57,3 +57,31 @@ pub fn selector_hex(signature: &str) -> Result<String, String> {
         selector[0], selector[1], selector[2], selector[3]
     ))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{canonicalize_signature, selector_hex};
+
+    #[test]
+    fn transfer_selector_matches_known_value() {
+        assert_eq!(
+            selector_hex("transfer(address,uint256)").unwrap(),
+            "0xa9059cbb"
+        );
+    }
+
+    #[test]
+    fn balance_of_selector_matches_known_value() {
+        assert_eq!(selector_hex("balanceOf(address)").unwrap(), "0x70a08231");
+    }
+
+    #[test]
+    fn whitespace_is_rejected() {
+        assert!(canonicalize_signature("transfer (address,uint256)").is_err());
+    }
+
+    #[test]
+    fn missing_closing_parenthesis_is_rejected() {
+        assert!(canonicalize_signature("transfer(address,uint256").is_err());
+    }
+}

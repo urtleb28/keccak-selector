@@ -101,3 +101,32 @@ const ROTATION: [u32; 25] = [
     41, 45, 15, 21, 8,
     18, 2, 61, 56, 14,
 ];
+
+#[cfg(test)]
+mod tests {
+    use super::keccak256;
+
+    fn hex(bytes: &[u8]) -> String {
+        let mut output = String::new();
+        for byte in bytes {
+            output.push_str(&format!("{:02x}", byte));
+        }
+        output
+    }
+
+    #[test]
+    fn empty_input_matches_known_vector() {
+        assert_eq!(
+            hex(&keccak256(b"")),
+            "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+        );
+    }
+
+    #[test]
+    fn hello_matches_known_vector() {
+        assert_eq!(
+            hex(&keccak256(b"hello")),
+            "1c8aff950685c2ed4bc3174f3472287b56d9517b9c948127319a09a7a36deac8"
+        );
+    }
+}
